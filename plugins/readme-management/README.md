@@ -32,3 +32,10 @@ python3 scripts/readme_check.py [PATH] [--json]
 
 It exits with `0` without error, `1` with errors, `2` when nothing was checked. Run its test
 suite with `python3 tests/readme_check_test.py`.
+
+The behaviour of the skills is covered by the cases in [evals/](evals). They make real
+model calls; run them from the repository root:
+
+```bash
+claude plugin eval plugins/readme-management --scaffold --allow-tools Write Edit Bash --no-publish
+```
