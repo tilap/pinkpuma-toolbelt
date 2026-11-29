@@ -198,10 +198,13 @@ Read the whole README. Leave out the sections held by a placeholder.
 
 ## Report
 
-In the conversation only, in this order:
+In the conversation only. An audit and an update report in the same form: these five parts,
+all of them, in this order. A part with nothing to list says "none".
 
-1. **Verdict**: `conforming` when there is no error, `not conforming` otherwise. Warnings
-   do not change it.
+1. **Verdict**: the first line of the report, `Verdict: conforming` when there is no error,
+   `Verdict: not conforming` otherwise. Write these words exactly, in English whatever the
+   language of the conversation, and never paraphrase them. Warnings do not change the
+   verdict.
 2. **Errors**: each with its rule, line and fix.
 3. **Warnings**: each with its rule, line and fix.
 4. **Not checked**: the never-checked items, and every rule that could not be checked, with
@@ -227,5 +230,5 @@ written for an unsupported format.
 
 ### Without Python 3.11 or later
 
-The structure is **not verified**, so the verdict is never `conforming`: `not conforming`
-when a skill rule found an error, else `not verified`.
+The structure is **not verified**, so the verdict is never `conforming`:
+`Verdict: not conforming` when a skill rule found an error, else `Verdict: not verified`.

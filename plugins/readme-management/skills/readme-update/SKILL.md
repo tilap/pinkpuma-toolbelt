@@ -80,7 +80,8 @@ When in doubt, on its own.
 
 ## Report
 
-In the conversation, in the format of "Report" in the Conventions, for the last audit. Add:
+In the conversation: the whole report of "Report" in the Conventions for the last audit,
+starting with its verdict line. After it, add:
 
 - the error count before and after (a generated README has no count before: say it was
   missing);
