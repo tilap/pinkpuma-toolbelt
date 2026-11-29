@@ -438,6 +438,55 @@ class SpecificationTest(CheckerCase):
         self.assertTrue(any("package.json" in note for note in report["notes"]), report)
 
 
+class ScenarioTest(CheckerCase):
+    """Feature scenarios on example folders."""
+
+    def test_s1_readme_without_license(self):
+        readme = swap(BASE, "\n## License\n\nMIT © Jane Doe\n", "")
+        root = self.base(readme, **{"src/demo.js": "console.log('demo');\n"})
+        before = self.snapshot(root)
+        code, report = self.check(root)
+        self.assertEqual((code, report["status"]), (1, "checked"), report)
+        [finding] = report["findings"]
+        self.assertEqual((finding["rule"], finding["severity"]), ("section-missing", "error"))
+        self.assertIn("License", finding["message"])
+        self.assertEqual(self.snapshot(root), before)
+
+    def test_s9_documentation_only_without_install_or_usage(self):
+        files = {
+            "README.md": DOCS_ONLY,
+            "docs/guide.md": "# Guide\n",
+            "docs/diagram.svg": "<svg/>\n",
+            "LICENSE": "MIT License\n",
+            ".gitignore": ".DS_Store\n",
+        }
+        code, report = self.check(self.folder(files))
+        self.assertEqual((code, report["status"]), (0, "checked"), report)
+        self.assertTrue(report["documentation_only"])
+        self.assertEqual(self.of(report, "section-missing"), [])
+        # the same README beside a source file: both sections are required
+        report = self.check(self.folder({**files, "src/demo.js": "run();\n"}))[1]
+        messages = [f["message"] for f in self.of(report, "section-missing")]
+        self.assertEqual(
+            messages, ["Missing section 'Install'.", "Missing section 'Usage'."], report
+        )
+
+    def test_s12_long_manifest_description(self):
+        description = "Demo " + "word " * 28 + "tool."
+        self.assertEqual(len(description), 150)
+        manifest = json.dumps({"name": "demo", "description": description, "license": "MIT"})
+        readme = swap(BASE, "A demo.", description)
+        self.assertLess(len(readme.splitlines()), 100)
+        root = self.base(readme, manifest=manifest)
+        code, report = self.check(root)
+        self.assertEqual((code, report["errors"], report["warnings"]), (0, 0, 1), report)
+        [finding] = report["findings"]
+        self.assertEqual(
+            (finding["rule"], finding["severity"]), ("manifest-description-length", "warning")
+        )
+        self.assertEqual((root / "package.json").read_bytes(), manifest.encode())
+
+
 class NotCheckedTest(CheckerCase):
     def test_unreadable_readme(self):
         root = self.folder({})
