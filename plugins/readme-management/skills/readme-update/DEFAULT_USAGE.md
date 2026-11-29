@@ -1,0 +1,1 @@
+- **README update.** If the `readme-update` skill is available, follow it when asked to create, update or fix a project's README, and, without being asked, after a code change that affects what the README describes (install, commands, usage, API, license).

@@ -173,7 +173,9 @@ command that runs several skills in order.
 - The `description` field is what triggers auto-invocation — it matters more than the
   body. Write it as "what this does, use when X", and re-read it cold before committing.
 - Set `disable-model-invocation: true` on any skill with a side effect (writes a file,
-  commits, modifies state) so it only runs when asked for explicitly.
+  commits, modifies state) so it only runs when asked for explicitly. Exception: a skill
+  that keeps documentation in step with a code change stays model-invocable. It never
+  commits.
 - A shared convention used by several skills in one plugin belongs in one file at the
   plugin root (e.g. `CONVENTIONS.md`), referenced by each skill — never duplicated.
 

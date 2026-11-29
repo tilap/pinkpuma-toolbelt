@@ -4,17 +4,20 @@
 /plugin install readme-management --marketplace tilap/pinkpuma-toolbelt
 ```
 
-Audit a project README against a structure based on
-[Standard Readme](https://github.com/RichardLitt/standard-readme): a verdict per rule,
-with the line and the fix, and nothing modified.
+Audit, generate, and maintain a project README against a structure based on
+[Standard Readme](https://github.com/RichardLitt/standard-readme). An audit gives a verdict
+per rule, with the line and the fix, and modifies nothing. An update writes the README
+without asking for approval, invents no fact, never commits, and audits before and after.
 
-## Skill
+## Skills
 
-| Skill                                        | Use when                                        |
-| -------------------------------------------- | ----------------------------------------------- |
-| [readme-audit](skills/readme-audit/SKILL.md) | Checking what is wrong or missing in a README   |
+| Skill                                          | Use when                                                                                                        |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [readme-audit](skills/readme-audit/SKILL.md)   | Checking what is wrong or missing in a README                                                                   |
+| [readme-update](skills/readme-update/SKILL.md) | Creating, updating or fixing a README, when asked or after a change to install, commands, usage, API or license |
 
-The rules and the report format are in [CONVENTIONS.md](CONVENTIONS.md).
+The rules, the audit procedure and the report format are in
+[CONVENTIONS.md](CONVENTIONS.md).
 
 ## Tooling
 

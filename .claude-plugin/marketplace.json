@@ -23,7 +23,7 @@
     {
       "name": "readme-management",
       "source": "./plugins/readme-management",
-      "description": "Audit a project README against a Standard Readme based structure."
+      "description": "Audit, generate, and maintain a project README against a Standard Readme based structure."
     }
   ]
 }

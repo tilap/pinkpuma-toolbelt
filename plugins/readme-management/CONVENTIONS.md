@@ -106,7 +106,7 @@ Decided by [`scripts/readme_check.py`](scripts/readme_check.py).
 
 ## Skill rules
 
-Judged by the skill, which reads the project.
+Judged by the skill running the audit, which reads the project (see "Auditing").
 
 | Rule                 | Severity | Reported when                                                                                          |
 | -------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
@@ -130,21 +130,29 @@ and that banner follows it.
 
 A title, short description or level-two section holding a marker is **held**: it produces
 only the `placeholder` error and gets no other finding about its content, from the checker
-or the skill (no `title-name`, `description`, `description-manifest`, `license-content`,
+or a skill (no `title-name`, `description`, `description-manifest`, `license-content`,
 `toc`, `link`, `accuracy`, `english` or `github-description` finding from inside it).
 `section-missing`, `section-order` and `license-last` concern the presence or place of a
 heading and still apply.
 
-## Running the checker
+## Auditing
+
+How every skill of this plugin audits a README. Verify by reading: never run an install,
+build, publish or other command that can change something.
+
+### 1. Run the checker
+
+From the audited project:
 
 ```bash
-python3 scripts/readme_check.py [PATH] [--json]
+python3 scripts/readme_check.py [PATH] --json
 ```
 
-The script path is relative to this file. It needs Python 3.11 or later, uses the standard
-library only, reads files, writes nothing and uses no network. `PATH` is a `README.md` or
-a folder; without it, the nearest parent of the current directory holding `.git`, else the
-current directory.
+The script path is relative to this file: resolve it from wherever the plugin was loaded,
+not from the audited project. Pass `PATH` only when the user names a README or a folder.
+The script needs Python 3.11 or later, uses the standard library only, reads files, writes
+nothing and uses no network. `PATH` is a `README.md` or a folder; without it, the nearest
+parent of the current directory holding `.git`, else the current directory.
 
 Exit code: `0` checked with no error, `1` checked with errors, `2` not checked (missing,
 unsupported, unreadable, bad usage, Python older than 3.11).
@@ -154,6 +162,39 @@ With `--json` the output is `readme`, `status` (`checked`, `missing`, `unsupport
 `line`, `message`, `fix`; `line` is null for something absent), `rules` (every checker rule
 with `pass` or `fail`) and `notes`. An unreadable README, bad usage and an old Python give
 a message on standard error instead.
+
+- `status` is `checked`: keep every finding, with its rule, line and fix. Read `rules` and
+  `notes` with "Report", which says when a rule marked `pass` is listed as not checked.
+  Then judge the skill rules.
+- `status` is `missing` or `unsupported`: there is nothing to judge. The skill says what
+  follows.
+- No JSON, because Python is older than 3.11 or absent: retry with another installed Python
+  3.11 or later. Without one, follow "Without Python 3.11 or later": find the README
+  yourself. When "The file" makes it `missing` or `unsupported`, the line above applies;
+  else judge the skill rules.
+- No JSON for another reason: quote the message. Correct the call if it was wrong; if the
+  README cannot be read, say so and stop.
+
+### 2. Judge the skill rules
+
+Read the whole README. Leave out the sections held by a placeholder.
+
+- `accuracy`: verify every statement about commands, paths and options against the project:
+  manifests, scripts, source, configuration, CI workflows. A command that does not exist is
+  proven by the `scripts` block of `package.json` for `npm run lint`, the targets of a
+  `Makefile`, the argument parser for an unknown option. Without a `file:line` proof there
+  is no finding.
+- `english`: give the line of the first passage in another language. Code, names and
+  quoted output do not count.
+- `github-description`: only when GitHub's command-line client is present and reaches
+  GitHub. Read the description, from the repository, and compare it with the short
+  description:
+
+  ```bash
+  gh repo view --json description
+  ```
+
+  Never change it on GitHub. When it cannot be read, the rule is not checked.
 
 ## Report
 
@@ -181,10 +222,10 @@ could not be checked is listed as not checked, never as passed:
   `description`, `description-manifest` and `github-description` for the short
   description; `license-content` for `License`; `toc` for the table of contents).
 
-A `missing` README or an `unsupported` format is said as such, with no verdict, and nothing
-is written.
+A `missing` README or an `unsupported` format is said as such, with no verdict. Nothing is
+written for an unsupported format.
 
 ### Without Python 3.11 or later
 
 The structure is **not verified**, so the verdict is never `conforming`: `not conforming`
-when the skill's own rules found an error, else `not verified`.
+when a skill rule found an error, else `not verified`.
