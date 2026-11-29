@@ -99,8 +99,8 @@ duplicates the source and drifts. One working tree is the source of truth.
 1. Branch for the change.
 2. Edit under `plugins/<name>/`. With a local marketplace install, re-test after edits;
    refresh the install if the agent still sees old skill text.
-3. `claude plugin validate --strict --profile directory ./plugins/<name>`. If you touch
-   `project-docs`’s script, also run `python3 plugins/project-docs/tests/docs_index_test.py`.
+3. `claude plugin validate --strict --profile directory ./plugins/<name>`. If you touch a
+   plugin’s script, also run its tests: `python3 plugins/<name>/tests/<script>_test.py`.
 4. Commit.
 5. When you want a **consumable** release (not necessarily every commit): bump semver in
    both manifests, cut the changelog, add optional `MIGRATION-<version>.md` if breaking,

@@ -1,0 +1,1 @@
+- **README creation.** If the `readme-generate` skill is available, follow it when asked to create or rewrite a README.

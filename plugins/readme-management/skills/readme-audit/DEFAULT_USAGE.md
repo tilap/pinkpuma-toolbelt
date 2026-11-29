@@ -1,0 +1,1 @@
+- **README review.** If the `readme-audit` skill is available, follow it when asked to check or review a README.
