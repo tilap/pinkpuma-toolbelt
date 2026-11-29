@@ -1,5 +1,9 @@
 # npm-publish
 
+```
+/plugin install npm-publish --marketplace tilap/pinkpuma-toolbelt
+```
+
 Audit an npm package for automated release readiness, and scaffold GitHub Actions plus
 npm Trusted Publishing (OIDC) so publishes run unattended from a version tag.
 
