@@ -1,5 +1,9 @@
 # git-workflow
 
+```
+/plugin install git-workflow --marketplace tilap/pinkpuma-toolbelt
+```
+
 Conventions and workflow skills for everyday git work — not a wrapper around git
 commands themselves, just the judgment layer on top: what a good commit message says,
 what a branch should be called, what a PR description needs, what belongs in a

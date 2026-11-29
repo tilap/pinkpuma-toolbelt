@@ -1,8 +1,9 @@
 {
   "name": "project-docs",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Scaffold and keep a project's documentation current, sized to the project.",
   "author": {
     "name": "Julien La Vinh"
-  }
+  },
+  "license": "MIT"
 }

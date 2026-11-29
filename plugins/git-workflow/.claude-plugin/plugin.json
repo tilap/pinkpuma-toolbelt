@@ -1,8 +1,9 @@
 {
   "name": "git-workflow",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Conventional commit messages, branch names, PR descriptions, and changelog entries.",
   "author": {
     "name": "Julien La Vinh"
-  }
+  },
+  "license": "MIT"
 }
