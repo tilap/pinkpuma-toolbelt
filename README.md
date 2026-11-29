@@ -1,6 +1,6 @@
 # pinkpuma-toolbelt
 
-A private marketplace of [Claude Code](https://code.claude.com) and [Cursor](https://cursor.com)
+A marketplace of [Claude Code](https://code.claude.com) and [Cursor](https://cursor.com)
 plugins for everyday development work: git conventions, project
 documentation, and automated npm publish.
 
@@ -36,24 +36,22 @@ claude plugin marketplace add tilap/pinkpuma-toolbelt --scope project
 claude plugin install git-workflow@pinkpuma-toolbelt --scope project
 ```
 
-This repository is private: each machine (and each collaborator) needs `git` access to
-it, either an SSH key loaded in `ssh-agent` or a stored HTTPS credential (`gh auth login`
-followed by `gh auth setup-git` sets one up). Claude Code uses that access directly; it
-holds no credentials of its own.
+This repository is public: installing from it needs no collaborator access.
 
 ### Cursor
 
 Each plugin ships a `.cursor-plugin/plugin.json` beside its Claude Code manifest. Add a
 plugin from Cursor's plugin manager by pointing it at `plugins/<name>/`.
 
-### Pinkpuma-deck
+### agent-deck
 
 ```sh
-npx @pinkpuma/deck add tilap/pinkpuma-toolbelt@git-workflow --ref git-workflow-v0.2.0
-npx @pinkpuma/deck add tilap/pinkpuma-toolbelt@project-docs --ref project-docs-v0.2.0
-npx @pinkpuma/deck add tilap/pinkpuma-toolbelt@npm-publish --ref npm-publish-v0.1.0
+npx @toolmesh/agent-deck add tilap/pinkpuma-toolbelt@git-workflow
+npx @toolmesh/agent-deck add tilap/pinkpuma-toolbelt@project-docs
+npx @toolmesh/agent-deck add tilap/pinkpuma-toolbelt@npm-publish
 ```
 
+To pin a tagged release, add `--ref <plugin>-v<version>`.
 
 ## Repository layout and contributing
 
@@ -61,3 +59,7 @@ See [HOWTO.md](HOWTO.md) for structure, the full **create / change / remove / re
 workflow (including developing against a local clone), and the compatibility rules that
 keep every plugin working on both Claude Code and Cursor. See [AGENTS.md](AGENTS.md) for
 the rules an AI agent must follow when working in this repository.
+
+## License
+
+[MIT](LICENSE) © 2026 Julien La Vinh
