@@ -14,6 +14,7 @@ Every plugin ships as a single source shared by both tools — see
 | [git-workflow](plugins/git-workflow)         | Conventional commit messages, branch names, PR descriptions, changelog entries                               |
 | [project-docs](plugins/project-docs)         | Scaffold and keep a project's documentation current, sized to the project                                    |
 | [npm-publish](plugins/npm-publish)           | Audit and set up automated npm releases (GitHub Actions + Trusted Publishing)                                |
+| [readme-management](plugins/readme-management) | Audit a project README against a Standard Readme based structure                                           |
 
 ## Install
 
@@ -49,6 +50,7 @@ plugin from Cursor's plugin manager by pointing it at `plugins/<name>/`.
 npx @toolmesh/agent-deck add tilap/pinkpuma-toolbelt@git-workflow
 npx @toolmesh/agent-deck add tilap/pinkpuma-toolbelt@project-docs
 npx @toolmesh/agent-deck add tilap/pinkpuma-toolbelt@npm-publish
+npx @toolmesh/agent-deck add tilap/pinkpuma-toolbelt@readme-management
 ```
 
 To pin a tagged release, add `--ref <plugin>-v<version>`.

@@ -1,0 +1,31 @@
+# readme-management
+
+```
+/plugin install readme-management --marketplace tilap/pinkpuma-toolbelt
+```
+
+Audit a project README against a structure based on
+[Standard Readme](https://github.com/RichardLitt/standard-readme): a verdict per rule,
+with the line and the fix, and nothing modified.
+
+## Skill
+
+| Skill                                        | Use when                                        |
+| -------------------------------------------- | ----------------------------------------------- |
+| [readme-audit](skills/readme-audit/SKILL.md) | Checking what is wrong or missing in a README   |
+
+The rules and the report format are in [CONVENTIONS.md](CONVENTIONS.md).
+
+## Tooling
+
+[`scripts/readme_check.py`](scripts/readme_check.py) is a deterministic, read-only checker
+for the mechanical rules (sections and their order, short description, table of contents,
+local links and anchors, license statement, placeholders). It needs Python 3.11 or later,
+uses the standard library only, and makes no model or network call.
+
+```bash
+python3 scripts/readme_check.py [PATH] [--json]
+```
+
+It exits with `0` without error, `1` with errors, `2` when nothing was checked. Run its test
+suite with `python3 tests/readme_check_test.py`.

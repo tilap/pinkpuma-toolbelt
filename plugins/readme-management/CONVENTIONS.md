@@ -1,0 +1,190 @@
+# README conventions
+
+Shared by the skills of this plugin. Read it once; each `SKILL.md` links here instead of
+repeating it.
+
+The standard is [Standard Readme](https://github.com/RichardLitt/standard-readme/blob/main/spec.md)
+with the deviations written here. The rules below are the whole set: other Standard Readme
+requirements (a code block in `Install` and `Usage`, a `CLI` subsection, a local banner,
+one badge per line) are not rules.
+
+## The file
+
+- Only a file named `README.md`, in any letter case, is checked. One README per run, never
+  a recursive search.
+- Translation files such as `README.fr.md` are never checked or picked.
+- A folder without a README is `missing`. A folder holding only a README in another format
+  (`README.rst`), or a path naming a file other than `README.md`, is `unsupported`.
+
+## Section order
+
+| Position                                        | Required       | Heading            |
+| ----------------------------------------------- | -------------- | ------------------ |
+| Title                                           | yes            | `#`                |
+| Banner                                          | no             | none               |
+| Badges                                          | no             | none               |
+| Short description                               | yes            | none               |
+| Long description                                | no             | none               |
+| `Table of Contents`                             | from 100 lines | `##`               |
+| `Security`                                      | no             | `##`               |
+| `Background`                                    | no             | `##`               |
+| `Install`                                       | yes            | `##`               |
+| `Usage`                                         | yes            | `##`               |
+| Free extra sections                             | no             | `##`               |
+| `API`                                           | no             | `##`               |
+| `Maintainers` or `Maintainer`                   | no             | `##`               |
+| `Thanks`, `Credits` or `Acknowledgements`       | no             | `##`               |
+| `Contributing`                                  | yes            | `##`               |
+| `License`                                       | yes, last      | `##`               |
+
+- Optional sections may be omitted. Titles are matched case-insensitively.
+- `Security` is accepted at its slot or among the free sections.
+- The short and long descriptions lie before the first level-two heading.
+- A **badge** is an image with an external address containing `badge` or `shields.io`,
+  linked or not.
+- A **banner** is a line holding only a local image, before the short description.
+- `Install` and `Usage` are not required in a **documentation-only repository**: every file
+  of the repository (the nearest folder holding `.git`, else the README's folder),
+  skipping `.git`, `.github` and `node_modules`, is documentation (`.md`, `.markdown`,
+  `.mdx`, `.txt`, `.rst`, `.adoc`, `.pdf`), an image or a font, or a repository meta file
+  (`LICENSE`, `NOTICE`, `AUTHORS`, `CODEOWNERS`, `CNAME`, `.gitignore`, `.gitattributes`,
+  `.editorconfig`, `.DS_Store`).
+
+## Checker rules
+
+Decided by [`scripts/readme_check.py`](scripts/readme_check.py).
+
+| Rule                          | Severity | Reported when                                                                                   |
+| ----------------------------- | -------- | ----------------------------------------------------------------------------------------------- |
+| `section-missing`             | error    | There is no level-one title, or a required section is missing                                    |
+| `section-order`               | error    | Something is out of place (see below)                                                            |
+| `license-last`                | error    | A level-two section follows `License`                                                            |
+| `license-content`             | error    | `License` states no identifier or no owner                                                       |
+| `toc`                         | error    | A file of 100 lines or more has no `Table of Contents`, or one does not link to every other level-two section, at any length |
+| `description`                 | error    | There is no short description, or it is longer than 120 characters of visible text               |
+| `description-manifest`        | error    | The short description differs from the manifest description                                     |
+| `link`                        | error    | A local link or anchor is broken                                                                 |
+| `placeholder`                 | error    | A `<!-- PROJECT: … -->` marker is left, one finding per marker                                   |
+| `title-name`                  | warning  | The title names neither the package nor the repository, and nothing explains it                  |
+| `manifest-description-length` | warning  | The manifest description is over 120 characters                                                  |
+
+- `section-missing`: a near-miss title (`Installation`, `Licence`, `Contribute`) still
+  counts as missing, with a fix saying to rename it, and is ordered as the section it
+  stands for.
+- `section-order`: anything before the title (a banner or badge included) other than
+  comments and HTML-only lines holding no image; a banner after a badge; a badge after the
+  short description and before the first level-two heading; level-two sections out of
+  order, one finding per section that has a later section belonging before it. `License` and
+  any section following it are left to `license-last`.
+- `license-content`: an identifier is an SPDX identifier (a built-in list of common ones,
+  and the `Name-x.y` shape), a common license full name, the manifest's license value,
+  `UNLICENSED`, or `SEE LICENSE IN <file>`. An owner is a name after `©`, `(c)` or
+  `Copyright` (years in between allowed; after `Copyright` alone, with no symbol or year,
+  a lower-case word is not a name), or `by` followed by a capitalized name.
+- `description`: the short description is the first paragraph after the title, past banner
+  and badges. A quote starting with `>` does not count. A description equal to a manifest
+  description over 120 characters is not too long.
+- `description-manifest`: both are compared as visible text, surrounding spaces ignored. It
+  is not reported without a short description.
+- `link`: inline, reference-style (an undefined reference included), image and HTML
+  `href`/`src` links, and anchors in linked Markdown files. File names are compared with
+  their exact letter case; a leading `/` is the repository root. External links, paths
+  leading outside the repository (`../../issues`) and anything in code are ignored.
+  Without a repository, every local path is checked.
+- `title-name`: the title equals neither the package name (with or without its npm scope)
+  nor the repository name, there is no `_(name)_` in it, and the long description (after
+  the short description, before the first level-two section) mentions none of these names.
+  Names are compared lower-cased, letters and digits only.
+- **Manifest**: `package.json`, `pyproject.toml` (`[project]`, else `[tool.poetry]`) or
+  `Cargo.toml` (`[package]`) in the README's folder. Name, description and license each
+  come from the first of these, in this order, that declares it as text. Without a
+  manifest there is no comparison. A manifest that cannot be parsed is ignored and named in
+  the checker's notes.
+- **Repository name**: for a README at the repository root, the last segment of the
+  `origin` URL in the git configuration (from a worktree too), without `.git`; else the
+  folder name. For a README in a subfolder, its folder name.
+
+## Skill rules
+
+Judged by the skill, which reads the project.
+
+| Rule                 | Severity | Reported when                                                                                          |
+| -------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| `accuracy`           | error    | A statement is contradicted by the code (command, path, option), each proven by a `file:line`; for an absent command, the `file:line` of the place that would declare it |
+| `english`            | error    | The README is not in English                                                                           |
+| `github-description` | warning  | Root README only: the short description differs from the GitHub description, compared as visible text, surrounding spaces ignored |
+
+## Never checked
+
+`badge` (never required nor suggested), `external-links`, `code-examples` (linting).
+
+## Placeholders
+
+A `<!-- PROJECT: … -->` comment marks content left to fill. It is a `placeholder` error
+outside code blocks and inline code; written in code, it is ignored and hides nothing
+after it.
+
+A marker under the title stands for the short description, unless a badge follows it
+before the next paragraph, or it names a banner or a logo (`<!-- PROJECT: banner -->`)
+and that banner follows it.
+
+A title, short description or level-two section holding a marker is **held**: it produces
+only the `placeholder` error and gets no other finding about its content, from the checker
+or the skill (no `title-name`, `description`, `description-manifest`, `license-content`,
+`toc`, `link`, `accuracy`, `english` or `github-description` finding from inside it).
+`section-missing`, `section-order` and `license-last` concern the presence or place of a
+heading and still apply.
+
+## Running the checker
+
+```bash
+python3 scripts/readme_check.py [PATH] [--json]
+```
+
+The script path is relative to this file. It needs Python 3.11 or later, uses the standard
+library only, reads files, writes nothing and uses no network. `PATH` is a `README.md` or
+a folder; without it, the nearest parent of the current directory holding `.git`, else the
+current directory.
+
+Exit code: `0` checked with no error, `1` checked with errors, `2` not checked (missing,
+unsupported, unreadable, bad usage, Python older than 3.11).
+
+With `--json` the output is `readme`, `status` (`checked`, `missing`, `unsupported`),
+`message`, `documentation_only`, `errors`, `warnings`, `findings` (`rule`, `severity`,
+`line`, `message`, `fix`; `line` is null for something absent), `rules` (every checker rule
+with `pass` or `fail`) and `notes`. An unreadable README, bad usage and an old Python give
+a message on standard error instead.
+
+## Report
+
+In the conversation only, in this order:
+
+1. **Verdict**: `conforming` when there is no error, `not conforming` otherwise. Warnings
+   do not change it.
+2. **Errors**: each with its rule, line and fix.
+3. **Warnings**: each with its rule, line and fix.
+4. **Not checked**: the never-checked items, and every rule that could not be checked, with
+   the reason.
+5. **Passed**: the rules that passed.
+
+A finding without a line (something absent, or about the manifest) says so. A rule that
+could not be checked is listed as not checked, never as passed:
+
+- `github-description`, without GitHub's command-line client or a reachable GitHub, or for
+  a README outside the repository root;
+- every checker rule, without Python 3.11 or later;
+- `description-manifest` and `manifest-description-length`, when the checker ignored a
+  manifest (named in its notes), even though it marks them `pass`; a finding it still
+  reports for one of them stands;
+- `description-manifest` and `github-description`, without a short description;
+- a rule whose only subject is held by a placeholder (`title-name` for the title;
+  `description`, `description-manifest` and `github-description` for the short
+  description; `license-content` for `License`; `toc` for the table of contents).
+
+A `missing` README or an `unsupported` format is said as such, with no verdict, and nothing
+is written.
+
+### Without Python 3.11 or later
+
+The structure is **not verified**, so the verdict is never `conforming`: `not conforming`
+when the skill's own rules found an error, else `not verified`.
