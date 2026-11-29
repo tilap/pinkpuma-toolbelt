@@ -1,5 +1,9 @@
 # project-docs
 
+```
+/plugin install project-docs --marketplace tilap/pinkpuma-toolbelt
+```
+
 Scaffold and keep a project's documentation current, at a level of effort proportional to
 its size — one `DOCUMENTATION.md` for a spike, a flat `docs/` for a normal project,
 a `docs/` tree with numbered ADRs for a big one.
