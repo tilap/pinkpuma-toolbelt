@@ -1,0 +1,9 @@
+{
+  "name": "readme-management",
+  "version": "0.1.0",
+  "description": "Audit, generate, and maintain a project README against a Standard Readme based structure.",
+  "author": {
+    "name": "Julien La Vinh"
+  },
+  "license": "MIT"
+}

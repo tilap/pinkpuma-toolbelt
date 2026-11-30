@@ -101,6 +101,21 @@ continue with every other step that does not depend on it.
    python3 ../../scripts/docs_index.py --project . --check
    ```
 
+### The README, when a `readme-update` skill is available
+
+Hand it the creation and fixing of `README.md`: follow `readme-update` for that file
+instead of creating, merging into or fixing it as points 2 and 4 say. The hand-over keeps
+this run's trigger:
+
+- **Asked** (the user asked for the documentation): `readme-update` runs as asked, and
+  generates a missing README.
+- **On your own** (you started this run after a code change): `readme-update` runs on its
+  own, and a missing README is only reported, not created.
+
+The README stays one of the owed documents and appears in the final report, with what
+`readme-update` reports. This skill's checker still checks its links and placeholders.
+Without `readme-update`, nothing in this section applies.
+
 ## What this covers, and what it does not
 
 - **Subject**: product and technical documentation only. Never `LICENSE`,

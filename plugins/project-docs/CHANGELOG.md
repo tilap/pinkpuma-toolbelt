@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
+### Changed
+
+- Hand the creation and fixing of the README to the `readme-update` skill of
+  `readme-management` when it is available, keeping the run's trigger: an automatic run
+  only reports a missing README.
+
 ## [0.2.1] - 2026-11-29
 
 ### Added

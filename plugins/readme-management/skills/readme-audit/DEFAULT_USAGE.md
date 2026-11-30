@@ -1,0 +1,1 @@
+- **README audit.** If the `readme-audit` skill is available, follow it when asked to audit, review or check a project's README; it reports and changes no file.

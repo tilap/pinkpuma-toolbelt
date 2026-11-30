@@ -22,6 +22,9 @@ One repository, one marketplace, several plugins:
 │       │   └── <agent-name>.md
 │       ├── commands/                    # only for thin entry points that run skills
 │       │   └── <command-name>.md
+│       ├── scripts/                     # only for plugins that ship a deterministic checker
+│       ├── tests/                       # tests of those scripts
+│       ├── evals/                       # only for plugins that ship behaviour evaluation cases
 │       └── README.md                    # what the plugin does, one line per skill/agent
 ├── LICENSE                       # covers every plugin
 └── README.md
@@ -99,8 +102,8 @@ duplicates the source and drifts. One working tree is the source of truth.
 1. Branch for the change.
 2. Edit under `plugins/<name>/`. With a local marketplace install, re-test after edits;
    refresh the install if the agent still sees old skill text.
-3. `claude plugin validate --strict --profile directory ./plugins/<name>`. If you touch
-   `project-docs`’s script, also run `python3 plugins/project-docs/tests/docs_index_test.py`.
+3. `claude plugin validate --strict --profile directory ./plugins/<name>`. If you touch a
+   plugin’s script, also run its tests: `python3 plugins/<name>/tests/<script>_test.py`.
 4. Commit.
 5. When you want a **consumable** release (not necessarily every commit): bump semver in
    both manifests, cut the changelog, add optional `MIGRATION-<version>.md` if breaking,
@@ -170,7 +173,9 @@ command that runs several skills in order.
 - The `description` field is what triggers auto-invocation — it matters more than the
   body. Write it as "what this does, use when X", and re-read it cold before committing.
 - Set `disable-model-invocation: true` on any skill with a side effect (writes a file,
-  commits, modifies state) so it only runs when asked for explicitly.
+  commits, modifies state) so it only runs when asked for explicitly. Exception: a skill
+  that keeps documentation in step with a code change stays model-invocable. It never
+  commits.
 - A shared convention used by several skills in one plugin belongs in one file at the
   plugin root (e.g. `CONVENTIONS.md`), referenced by each skill — never duplicated.
 

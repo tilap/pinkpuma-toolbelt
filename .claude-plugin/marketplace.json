@@ -19,6 +19,11 @@
       "name": "npm-publish",
       "source": "./plugins/npm-publish",
       "description": "Audit and set up automated npm releases via GitHub Actions and Trusted Publishing (OIDC)."
+    },
+    {
+      "name": "readme-management",
+      "source": "./plugins/readme-management",
+      "description": "Audit, generate, and maintain a project README against a Standard Readme based structure."
     }
   ]
 }
