@@ -52,9 +52,9 @@ When in doubt, on its own.
   backed by a `file:line`.
 - **Invent no fact.** A fact that cannot be found in the repository (license owner,
   maintainer, contribution policy) gets the placeholder
-  `<!-- PROJECT: what is missing -->`, named in the report. See "Placeholders" in the
-  Conventions. This covers examples too: write no command, option or sample output that
-  the repository does not support.
+  `<!-- PROJECT: what is missing -->`, named in the report. See "Placeholders" and
+  "License owner" in the Conventions. This covers examples too: write no command, option
+  or sample output that the repository does not support.
 - Never create `LICENSE` or `CONTRIBUTING.md`.
 - A generated README is written in English.
 - **Short description**: when a manifest in the README's folder declares a description

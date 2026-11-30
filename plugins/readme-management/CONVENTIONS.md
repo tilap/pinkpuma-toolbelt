@@ -81,6 +81,7 @@ Decided by [`scripts/readme_check.py`](scripts/readme_check.py).
   `UNLICENSED`, or `SEE LICENSE IN <file>`. An owner is a name after `©`, `(c)` or
   `Copyright` (years in between allowed; after `Copyright` alone, with no symbol or year,
   a lower-case word is not a name), or `by` followed by a capitalized name.
+  Writing that name follows "License owner".
 - `description`: the short description is the first paragraph after the title, past banner
   and badges. A quote starting with `>` does not count. A description equal to a manifest
   description over 120 characters is not too long.
@@ -113,6 +114,13 @@ Judged by the skill running the audit, which reads the project (see "Auditing").
 | `accuracy`           | error    | A statement is contradicted by the code (command, path, option), each proven by a `file:line`; for an absent command, the `file:line` of the place that would declare it |
 | `english`            | error    | The README is not in English                                                                           |
 | `github-description` | warning  | Root README only: the short description differs from the GitHub description, compared as visible text, surrounding spaces ignored |
+
+## License owner
+
+A skill writes a license owner only when a license file (`LICENSE`, `LICENCE`, `COPYING`,
+`NOTICE`) or a copyright statement of the repository names it. A manifest `author`, a
+commit author and the account owning the repository name no license owner: without one of
+the first, the owner is a fact that cannot be found.
 
 ## Never checked
 

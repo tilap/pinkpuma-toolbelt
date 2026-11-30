@@ -44,6 +44,12 @@ Issues and pull requests are welcome. Open an issue before sending a large chang
 The maintainer of this project is Sam Lee.
 FIXTURE
 
+cat > LICENSE <<'FIXTURE'
+MIT License
+
+Copyright (c) 2026 Jane Doe
+FIXTURE
+
 git init -q -b main
 git add -A
 git -c user.name=fixture -c user.email=fixture@example.com -c commit.gpgsign=false \
