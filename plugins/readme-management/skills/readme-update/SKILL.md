@@ -3,9 +3,10 @@ name: readme-update
 description: >-
   Generate a missing project README or maintain an existing one against a Standard Readme
   based structure and the code. Use when the user asks to create, write, update or fix a
-  README. Also use it without being asked after a code change that affects install,
-  commands, usage, API or license, including when no README exists. Writes without asking
-  for approval and never commits.
+  README. Also use it without being asked after every code change that affects install,
+  commands, usage, API or license, such as renaming a package script. Use it even when the
+  repository has no README or nothing seems to need an edit: the skill decides that and
+  reports it. Writes without asking for approval and never commits.
 metadata:
   plugin: readme-management
 ---
